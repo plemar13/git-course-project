@@ -60,6 +60,11 @@ java -jar build/libs/chronicle-1.0.0.jar list
 java -Dchronicle.file=incident.txt -jar build/libs/chronicle-1.0.0.jar list
 ```
 
+Чтобы посмотреть последние N записей, используйте параметр `--limit`:
+```bash
+java -jar build/libs/chronicle-1.0.0.jar list --limit 5
+```
+
 Формат строки: `[2026-01-02T03:04:05Z] Текст записи`.
 Кодировка — UTF-8, время — UTC, порядок записей сохраняется.
 Записи должны быть непустыми и однострочными.

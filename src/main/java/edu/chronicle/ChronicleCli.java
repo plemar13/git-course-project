@@ -32,10 +32,24 @@ public final class ChronicleCli {
                 System.out.println("Entry added.");
                 break;
             case "list":
-                if (args.length != 1) {
-                    throw new IllegalArgumentException("list takes no arguments.");
+                int limit = 0;
+
+                if (args.length > 2 && "--limit".equals(args[1])) {
+                    try {
+                        limit = Integer.parseInt(args[2]);
+                        if (limit < 0) {
+                            throw new IllegalArgumentException("Limit must be a positive number.");
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Limit must be a valid number.");
+                    }
+                } else if (args.length > 1) {
+                    throw new IllegalArgumentException("Unknown argument: " + args[1]);
                 }
-                journal.list().forEach(System.out::println);
+
+                for (String line : journal.list(limit)) {
+                    System.out.println(line);
+                }
                 break;
             case "search":
                 if (args.length != 2) {

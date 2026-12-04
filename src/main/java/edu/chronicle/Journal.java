@@ -55,11 +55,20 @@ public final class Journal {
     }
 
     public List<String> list() throws IOException {
+        return list(0); // 0 означает "без лимита"
+    }
+
+    public List<String> list(int limit) throws IOException {
         if (!Files.exists(file)) {
             return Collections.emptyList();
         }
         List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-        return Collections.unmodifiableList(lines);
+
+        if (limit <= 0 || limit >= lines.size()) {
+            return Collections.unmodifiableList(lines);
+        }
+
+        return Collections.unmodifiableList(lines.subList(lines.size() - limit, lines.size()));
     }
 
     public List<String> search(LocalDate date) throws IOException {
